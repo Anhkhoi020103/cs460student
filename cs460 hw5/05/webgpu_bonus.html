@@ -1,0 +1,232 @@
+<html>
+  <head>
+    <title>CS460 Assignment 5 - SUPER WEBGPU BONUS (Babylon.js PBR)</title>
+    <style>
+      html, body {
+        background-color: #000;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: monospace;
+      }
+      #renderCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+      }
+      #ui {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(40, 40, 40, 0.9);
+        color: #ddd;
+        padding: 10px;
+        border-radius: 6px;
+        width: 220px;
+        font-size: 12px;
+      }
+      #ui button {
+        width: 100%;
+        margin: 2px 0;
+        padding: 5px;
+        background: #555;
+        color: #fff;
+        border: 0;
+        border-radius: 3px;
+        cursor: pointer;
+        font-family: monospace;
+      }
+      #ui button.active { background: #c06; }
+      #ui label { display: block; margin-top: 6px; }
+      #ui input[type=range] { width: 100%; }
+      #err {
+        position: absolute; top: 40%; width: 100%; text-align: center;
+        color: #f66; font-size: 16px; display: none;
+      }
+    </style>
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script src="https://cdn.babylonjs.com/loaders/babylon.glTF2FileLoader.min.js"></script>
+  </head>
+  <body>
+    <canvas id="renderCanvas"></canvas>
+    <div id="err">WebGPU is not available in this browser.</div>
+
+    <div id="ui">
+      <b>PBR Material</b>
+      <button data-preset="original" class="active">Original (scan texture)</button>
+      <button data-preset="gold">Gold</button>
+      <button data-preset="chrome">Chrome</button>
+      <button data-preset="carpaint">Car Paint (clear coat)</button>
+      <button data-preset="velvet">Velvet (sheen)</button>
+      <button data-preset="iridescent">Soap Bubble (iridescence)</button>
+      <button data-preset="glass">Glass (refraction)</button>
+
+      <label>Metallic <span id="mv"></span>
+        <input id="metallic" type="range" min="0" max="1" step="0.01"></label>
+      <label>Roughness <span id="rv"></span>
+        <input id="roughness" type="range" min="0" max="1" step="0.01"></label>
+      <label><input id="spin" type="checkbox" checked> auto-rotate</label>
+    </div>
+
+    <script type="module">
+      const canvas = document.getElementById('renderCanvas');
+
+      if (!navigator.gpu) {
+        document.getElementById('err').style.display = 'block';
+        throw new Error('WebGPU not supported');
+      }
+
+      let engine = new BABYLON.WebGPUEngine(canvas, { antialiasing: true });
+      await engine.initAsync();
+
+      const scene = new BABYLON.Scene(engine);
+
+      await BABYLON.SceneLoader.AppendAsync('', 'poly.glb', scene);
+
+      scene.createDefaultCameraOrLight(true, true, true);
+      scene.activeCamera.attachControl(canvas, true);
+
+      // image based lighting -> PBR materials need an environment to reflect
+      const env = BABYLON.CubeTexture.CreateFromPrefilteredData(
+        'https://assets.babylonjs.com/environments/environmentSpecular.env', scene);
+      scene.environmentTexture = env;
+      scene.createDefaultSkybox(env, true, 1000, 0.3);
+
+      // grab the loaded mesh(es) - only the ones that actually have geometry
+      const meshes = scene.meshes.filter(m => m.getTotalVertices() > 0);
+      const root = scene.meshes.find(m => m.name === '__root__');
+
+      // keep the original scan texture so we can reuse it
+      const originals = meshes.map(m => m.material);
+      const scanTexture = originals[0] && (originals[0].albedoTexture || originals[0].diffuseTexture || null);
+
+      // ---------- material presets ----------
+      function makePBR(name) {
+        const mat = new BABYLON.PBRMaterial(name, scene);
+        mat.environmentIntensity = 1.0;
+        return mat;
+      }
+
+      const PRESETS = {
+        original: null,
+
+        gold: () => {
+          const m = makePBR('gold');
+          m.albedoColor = new BABYLON.Color3(1.0, 0.766, 0.336);
+          m.metallic = 1.0;
+          m.roughness = 0.2;
+          return m;
+        },
+
+        chrome: () => {
+          const m = makePBR('chrome');
+          m.albedoColor = new BABYLON.Color3(0.95, 0.95, 0.95);
+          m.metallic = 1.0;
+          m.roughness = 0.05;
+          return m;
+        },
+
+        carpaint: () => {
+          const m = makePBR('carpaint');
+          m.albedoTexture = scanTexture;       // keep the scanned colors underneath
+          m.metallic = 0.6;
+          m.roughness = 0.4;
+          m.clearCoat.isEnabled = true;
+          m.clearCoat.intensity = 1.0;
+          m.clearCoat.roughness = 0.05;
+          return m;
+        },
+
+        velvet: () => {
+          const m = makePBR('velvet');
+          m.albedoColor = new BABYLON.Color3(0.35, 0.02, 0.15);
+          m.metallic = 0.0;
+          m.roughness = 0.9;
+          m.sheen.isEnabled = true;
+          m.sheen.intensity = 1.0;
+          m.sheen.color = new BABYLON.Color3(1.0, 0.6, 0.8);
+          return m;
+        },
+
+        iridescent: () => {
+          const m = makePBR('iridescent');
+          m.albedoColor = new BABYLON.Color3(0.1, 0.1, 0.1);
+          m.metallic = 1.0;
+          m.roughness = 0.1;
+          m.iridescence.isEnabled = true;
+          m.iridescence.intensity = 1.0;
+          m.iridescence.indexOfRefraction = 1.3;
+          m.iridescence.minimumThickness = 100;
+          m.iridescence.maximumThickness = 400;
+          return m;
+        },
+
+        glass: () => {
+          const m = makePBR('glass');
+          m.albedoColor = new BABYLON.Color3(0.9, 0.95, 1.0);
+          m.metallic = 0.0;
+          m.roughness = 0.0;
+          m.subSurface.isRefractionEnabled = true;
+          m.subSurface.refractionIntensity = 1.0;
+          m.subSurface.indexOfRefraction = 1.5;
+          m.alpha = 0.6;
+          return m;
+        }
+      };
+
+      const sliderM = document.getElementById('metallic');
+      const sliderR = document.getElementById('roughness');
+      const mv = document.getElementById('mv');
+      const rv = document.getElementById('rv');
+      let current = null;
+
+      function syncSliders() {
+        const enabled = current && current.metallic !== undefined && current.metallic !== null;
+        sliderM.disabled = sliderR.disabled = !enabled;
+        if (enabled) {
+          sliderM.value = current.metallic;
+          sliderR.value = current.roughness;
+          mv.textContent = (+current.metallic).toFixed(2);
+          rv.textContent = (+current.roughness).toFixed(2);
+        } else {
+          mv.textContent = rv.textContent = '-';
+        }
+      }
+
+      function applyPreset(name) {
+        if (name === 'original') {
+          meshes.forEach((m, i) => m.material = originals[i]);
+          current = null;
+        } else {
+          current = PRESETS[name]();
+          meshes.forEach(m => m.material = current);
+        }
+        document.querySelectorAll('#ui button').forEach(b =>
+          b.classList.toggle('active', b.dataset.preset === name));
+        syncSliders();
+      }
+
+      document.querySelectorAll('#ui button').forEach(b =>
+        b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+
+      sliderM.addEventListener('input', () => { if (current) { current.metallic = +sliderM.value; syncSliders(); } });
+      sliderR.addEventListener('input', () => { if (current) { current.roughness = +sliderR.value; syncSliders(); } });
+
+      applyPreset('original');
+
+      // slow auto rotation so the reflections are visible
+      const spin = document.getElementById('spin');
+      scene.onBeforeRenderObservable.add(() => {
+        if (spin.checked && root) {
+          root.rotate(BABYLON.Axis.Y, 0.005, BABYLON.Space.WORLD);
+        }
+      });
+
+      engine.runRenderLoop(() => scene.render());
+      addEventListener('resize', () => engine.resize());
+    </script>
+  </body>
+</html>
