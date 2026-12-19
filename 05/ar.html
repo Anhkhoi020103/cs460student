@@ -6,20 +6,20 @@
     gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.7/;">
     <a-marker preset="hiro">
 
-      <!-- TinkerCad scene (your edited mesh + extra objects) -->
+      <!-- TinkerCad scene (rubik cube + extra objects), exported in mm so it needs a small scale -->
       <a-entity
-        position="0 0 0"
+        position="0 0 -0.18"
         rotation="0 0 0"
-        scale="0.05 0.05 0.05"
+        scale="0.008 0.008 0.008"
         gltf-model="tinker.glb"
       ></a-entity>
 
-      <!-- DigitalRealm asset: replace with the exact filename you downloaded -->
+      <!-- DigitalRealm battery cell, standing next to the cube -->
       <a-entity
-        position="0 2 0"
-        rotation="0 0 0"
-        scale="1 1 1"
-        gltf-model="DIGITALREALM_ASSET.glb"
+        position="0.55 0 -0.18"
+        rotation="0 -30 0"
+        scale="0.3 0.3 0.3"
+        gltf-model="DRE_PRM_AP02_A04_Battery_cell_LOD0_fabrice_20260503.glb"
       ></a-entity>
 
     </a-marker>
