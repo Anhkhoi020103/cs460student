@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Showroom3D: Spin It Before You Buy It</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/",
+      "fflate": "https://unpkg.com/fflate@0.8.2/esm/browser.js"
+    }
+  }
+  </script>
+</head>
+<body data-mode="select">
+  <canvas id="scene"></canvas>
+
+  <!-- Thanh trên cùng -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div><strong>Showroom3D</strong><small data-i18n="tagline">Xoay thử trước khi mua</small></div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-search" class="pill"><span>🔍</span> <span data-i18n="find">Tìm mẫu 3D</span></button>
+      <button id="open" class="pill"><span>📂</span> <span data-i18n="open">Mở file</span></button>
+      <input id="file" type="file" accept=".glb,.gltf,.obj,.mtl,.bin,.png,.jpg,.jpeg,.webp,.zip" multiple hidden />
+      <button id="btn-lang" class="pill small" title="Tiếng Việt / English">EN</button>
+      <button id="btn-help" class="pill small" data-i18n-title="help" title="Hướng dẫn">?</button>
+    </div>
+  </header>
+
+  <!-- Thẻ sản phẩm: tên, giá, mô tả, nút Mua -->
+  <section id="product-card" aria-live="polite">
+    <h2 id="pc-name">…</h2>
+    <p id="pc-summary"></p>
+    <ul id="pc-highlights"></ul>
+    <div id="pc-price-row">
+      <div><div id="pc-price"></div><small id="pc-store"></small></div>
+      <a id="pc-buy" class="btn-buy" target="_blank" rel="noopener noreferrer"><span id="pc-buy-icon">🛒</span> <span id="pc-buy-label" data-i18n="buy">Mua ngay</span></a>
+    </div>
+    <p id="pc-credit"></p>
+  </section>
+
+  <!-- Nút chính bên phải -->
+  <aside id="toolbar" aria-label="Tools">
+    <!-- Nhóm 1: xem và chọn -->
+    <button id="btn-rotate" class="tool"><span class="ico">⟳</span><span data-i18n="rotate">Xoay</span></button>
+    <button id="btn-colors" class="tool" data-sheet="colors"><span class="ico">🎨</span><span data-i18n="colors">Màu sắc</span></button>
+    <button id="btn-size" class="tool" data-sheet="size"><span class="ico">📐</span><span data-i18n="size">Kích thước</span></button>
+    <button id="btn-share" class="tool"><span class="ico">🔗</span><span data-i18n="share">Chia sẻ</span></button>
+    <button id="btn-ar" class="tool accent wide"><span class="ico">🏠</span><span data-i18n="ar">Đặt vào phòng</span></button>
+    <div class="sep"></div>
+    <!-- Nhóm 2: công cụ -->
+    <button id="btn-light" class="tool" data-sheet="light"><span class="ico">💡</span><span data-i18n="light">Ánh sáng</span></button>
+    <button id="btn-reset-view" class="tool"><span class="ico">🎯</span><span data-i18n="reset_view">Góc ban đầu</span></button>
+    <button data-mode-btn="measure" class="tool"><span class="ico">📏</span><span data-i18n="measure">Đo</span></button>
+    <button id="btn-clear-measure" class="tool"><span class="ico">🧹</span><span data-i18n="clear_measure">Xoá số đo</span></button>
+    <button id="btn-shot" class="tool"><span class="ico">📷</span><span data-i18n="photo">Chụp ảnh</span></button>
+    <button id="btn-download" class="tool"><span class="ico">⬇️</span><span data-i18n="download">Tải file 3D</span></button>
+  </aside>
+
+  <!-- Bảng Màu sắc -->
+  <section id="sheet-colors" class="sheet" hidden>
+    <header><h3 data-i18n="colors">Màu sắc</h3><button class="x" data-close>✕</button></header>
+    <div id="variant-block">
+      <h4 data-i18n="colorway">Phiên bản màu</h4>
+      <div id="variant-chips" class="chips"></div>
+    </div>
+    <h4><span data-i18n="part">Bộ phận</span>: <b id="part-name">—</b></h4>
+    <p id="part-hint" class="hint" data-i18n="tap_part">Chạm vào sản phẩm để chọn bộ phận</p>
+    <h4 data-i18n="pick_color">Chọn màu</h4>
+    <div id="swatches" class="swatches"></div>
+    <h4 data-i18n="material">Chất liệu</h4>
+    <div id="material-chips" class="chips"></div>
+    <label class="check gap"><input type="checkbox" id="chk-texture" /> <span data-i18n="keep_texture">Giữ hoa văn gốc khi đổi màu</span></label>
+    <button id="btn-reset-mat" class="ghost">↺ <span data-i18n="reset">Về như cũ</span></button>
+  </section>
+
+  <!-- Bảng Kích thước -->
+  <section id="sheet-size" class="sheet" hidden>
+    <header><h3 data-i18n="size">Kích thước</h3><button class="x" data-close>✕</button></header>
+    <p class="hint" data-i18n="dims">Rộng × Cao × Sâu</p>
+    <p id="size-value" class="big">—</p>
+    <label class="check"><input type="checkbox" id="chk-dims" /> <span data-i18n="show_dims">Hiện thước trên sản phẩm</span></label>
+    <h4 data-i18n="compare_with">So với</h4>
+    <div id="ref-chips" class="chips"></div>
+    <div id="real-size-block" hidden>
+      <h4 data-i18n="real_size">Kích thước thật</h4>
+      <p class="hint" data-i18n="real_size_hint">File tự mở có thể sai tỉ lệ. Nhập chiều dài cạnh lớn nhất của sản phẩm thật:</p>
+      <form id="real-size-form" class="row">
+        <input id="real-size-input" type="number" min="0.1" max="100000" step="0.1" required /> <span class="unit">cm</span>
+        <button class="chip" data-i18n="apply">Áp dụng</button>
+      </form>
+    </div>
+    <h4 data-i18n="lying_q">Sản phẩm bị nằm nghiêng?</h4>
+    <button id="btn-flip" class="chip">↕ <span data-i18n="flip">Dựng đứng lại</span></button>
+  </section>
+
+  <!-- Bảng Ánh sáng & nền (thay cho panel Settings cũ) -->
+  <section id="sheet-light" class="sheet" hidden>
+    <header><h3 data-i18n="light_title">Ánh sáng & nền</h3><button class="x" data-close>✕</button></header>
+    <h4 data-i18n="light_style">Kiểu ánh sáng</h4>
+    <div id="light-chips" class="chips"></div>
+    <label class="slider"><span data-i18n="brightness">Độ sáng</span><input type="range" id="rng-exposure" min="0.2" max="2.5" step="0.01" /></label>
+    <label class="slider"><span data-i18n="key_light">Đèn chính</span><input type="range" id="rng-key" min="0" max="6" step="0.05" /></label>
+    <label class="check gap"><input type="checkbox" id="chk-shadows" /> <span data-i18n="shadows">Đổ bóng xuống sàn</span></label>
+    <h4 data-i18n="reflection">Phản chiếu (ảnh môi trường)</h4>
+    <div id="env-chips" class="chips"></div>
+    <label class="slider"><span data-i18n="reflection_strength">Độ phản chiếu</span><input type="range" id="rng-env" min="0" max="2" step="0.01" /></label>
+    <h4 data-i18n="background">Nền</h4>
+    <div id="bg-chips" class="chips"></div>
+    <label class="slider"><span data-i18n="blur">Độ mờ nền</span><input type="range" id="rng-blur" min="0" max="1" step="0.01" /></label>
+    <label class="check gap"><input type="checkbox" id="chk-transparent" /> <span data-i18n="transparent_shot">Chụp ảnh nền trong suốt</span></label>
+    <button id="btn-light-reset" class="ghost">↺ <span data-i18n="light_reset">Về mặc định</span></button>
+  </section>
+
+  <!-- Thanh chọn sản phẩm -->
+  <nav id="products" aria-label="Products"></nav>
+
+  <p id="part" class="pill-info"></p>
+  <p id="shortcuts" data-i18n="shortcuts"></p>
+  <div id="toast" role="status"></div>
+  <div id="drop"><div data-i18n="drop">Thả file .glb / .gltf / .obj vào đây</div></div>
+  <div id="loading"><div class="spinner"></div><span></span></div>
+  <div id="error" role="alert"></div>
+
+  <!-- Hướng dẫn lần đầu -->
+  <dialog id="welcome">
+    <h2 data-i18n="welcome_title">Chào mừng đến Showroom3D!</h2>
+    <ol class="steps">
+      <li><span>🖱️</span><span data-i18n="w1"></span></li>
+      <li><span>🔍</span><span data-i18n="w2"></span></li>
+      <li><span>🎨</span><span data-i18n="w3"></span></li>
+      <li><span>🏠</span><span data-i18n="w4"></span></li>
+    </ol>
+    <form method="dialog"><button class="primary big" data-i18n="start">Bắt đầu</button></form>
+    <p class="credits" data-i18n="credits_line">Mô hình 3D: Google Scanned Objects (CC-BY 4.0). Giá chỉ để tham khảo.</p>
+  </dialog>
+
+  <!-- Tìm mẫu trên Sketchfab -->
+  <dialog id="search-dialog">
+    <header><h3 data-i18n="search_title">Tìm mẫu 3D miễn phí trên Sketchfab</h3><button class="x" data-close>✕</button></header>
+    <form id="search-form">
+      <input id="search-q" type="search" required data-i18n-placeholder="search_ph" placeholder="sneaker, sofa…" />
+      <button class="primary" data-i18n="search_btn">Tìm</button>
+    </form>
+    <p id="search-status" class="hint"></p>
+    <div id="search-results" class="results"></div>
+    <button id="search-more" class="ghost" hidden data-i18n="load_more">Xem thêm</button>
+    <details id="token-box">
+      <summary data-i18n="token_label">Mã API Sketchfab (cần để tải mẫu)</summary>
+      <p class="hint" data-i18n="token_help"></p>
+      <div class="row"><input id="token-input" type="password" autocomplete="off" placeholder="API token" /><button id="token-save" data-i18n="token_save">Lưu mã</button></div>
+    </details>
+  </dialog>
+
+  <dialog id="ar-dialog">
+    <div class="mv-slot"></div>
+    <p class="ar-status"></p>
+    <button class="close" data-i18n="close">Đóng</button>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

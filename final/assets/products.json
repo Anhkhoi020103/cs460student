@@ -1,0 +1,139 @@
+[
+  {
+    "name": "Reebok Classic Leather",
+    "title": {
+      "vi": "Giày Reebok Classic Leather",
+      "en": "Reebok Classic Leather"
+    },
+    "icon": "👟",
+    "url": "assets/models/ReebokClassicLeather.glb",
+    "summary": {
+      "vi": "Mẫu giày kinh điển của Reebok từ năm 1983, hợp đi hằng ngày.",
+      "en": "Reebok's classic sneaker since 1983, made for everyday wear."
+    },
+    "buy": {
+      "price": 85,
+      "currency": "USD",
+      "store": "Amazon",
+      "url": "https://www.amazon.com/s?k=reebok+classic+leather"
+    },
+    "credit": "Reebok CL LTHR R12 — Google Scanned Objects (CC-BY 4.0) — 3D scan of the real product",
+    "highlights": [
+      {
+        "vi": "Thân da mềm, ôm chân",
+        "en": "Soft leather upper"
+      },
+      {
+        "vi": "Đế giữa EVA nhẹ và êm",
+        "en": "Lightweight, cushioned EVA midsole"
+      },
+      {
+        "vi": "Đế cao su bám tốt, bền",
+        "en": "Durable, grippy rubber outsole"
+      }
+    ]
+  },
+  {
+    "name": "JanSport Backpack",
+    "title": {
+      "vi": "Balo JanSport",
+      "en": "JanSport backpack"
+    },
+    "icon": "🎒",
+    "url": "assets/models/JansportBackpack.glb",
+    "summary": {
+      "vi": "Balo đi học gọn nhẹ, màu xanh Blue Streak.",
+      "en": "A light, everyday school backpack in Blue Streak."
+    },
+    "buy": {
+      "price": 40,
+      "currency": "USD",
+      "store": "Amazon",
+      "url": "https://www.amazon.com/s?k=jansport+school+backpack"
+    },
+    "credit": "JanSport School Backpack Blue Streak — Google Scanned Objects (CC-BY 4.0) — 3D scan of the real product",
+    "highlights": [
+      {
+        "vi": "Ngăn chính rộng, vừa sách vở",
+        "en": "Roomy main compartment for books"
+      },
+      {
+        "vi": "Túi trước có khoá kéo cho đồ nhỏ",
+        "en": "Zippered front pocket for small items"
+      },
+      {
+        "vi": "Quai đeo có đệm, chỉnh được độ dài",
+        "en": "Padded, adjustable shoulder straps"
+      }
+    ]
+  },
+  {
+    "name": "Black+Decker Toaster",
+    "title": {
+      "vi": "Máy nướng bánh Black+Decker",
+      "en": "Black+Decker toaster"
+    },
+    "icon": "🍞",
+    "url": "assets/models/BlackDeckerToaster.glb",
+    "summary": {
+      "vi": "Máy nướng bánh mì 4 lát, vỏ thép không gỉ sáng bóng.",
+      "en": "A 4-slice toaster with a polished stainless steel body."
+    },
+    "buy": {
+      "price": 45,
+      "currency": "USD",
+      "store": "Amazon",
+      "url": "https://www.amazon.com/s?k=black+decker+4+slice+stainless+steel+toaster"
+    },
+    "credit": "Black & Decker Stainless Steel Toaster 4-Slice — Google Scanned Objects (CC-BY 4.0) — 3D scan of the real product",
+    "highlights": [
+      {
+        "vi": "Nướng 4 lát cùng lúc",
+        "en": "Toasts 4 slices at once"
+      },
+      {
+        "vi": "Chỉnh được độ vàng của bánh",
+        "en": "Adjustable browning control"
+      },
+      {
+        "vi": "Khay hứng vụn tháo rời, dễ vệ sinh",
+        "en": "Removable crumb tray for easy cleaning"
+      }
+    ]
+  },
+  {
+    "name": "Cole Hardware Mug",
+    "title": {
+      "vi": "Cốc Cole Hardware",
+      "en": "Cole Hardware mug"
+    },
+    "icon": "☕",
+    "url": "assets/models/ColeMug.obj",
+    "upAxis": "z",
+    "summary": {
+      "vi": "Cốc sứ men xanh cổ điển cho cà phê buổi sáng.",
+      "en": "A classic blue ceramic mug for your morning coffee."
+    },
+    "buy": {
+      "price": 10,
+      "currency": "USD",
+      "store": "Amazon",
+      "url": "https://www.amazon.com/s?k=classic+blue+ceramic+coffee+mug"
+    },
+    "credit": "Cole Hardware Mug Classic Blue — Google Scanned Objects (CC-BY 4.0) — 3D scan of the real product",
+    "highlights": [
+      {
+        "vi": "Sứ dày, giữ ấm lâu",
+        "en": "Thick ceramic keeps drinks warm"
+      },
+      {
+        "vi": "Quai cầm to, chắc tay",
+        "en": "Large, comfortable handle"
+      },
+      {
+        "vi": "Men bóng, dễ lau rửa",
+        "en": "Glossy glaze, easy to clean"
+      }
+    ]
+  }
+]
