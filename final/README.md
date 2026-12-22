@@ -31,8 +31,7 @@ When you shop online, you usually see only a few flat photos. It is hard to know
 
 Showroom3D fixes this. You can turn the product around, change its color and material, check its real size, change the lighting, and even place it in your own room with your phone. Nothing to install: it runs in Chrome, Edge, Firefox and Safari, on a computer or a phone, in English or Vietnamese.
 
-All four products are 3D scans of real items, and each one keeps its real size (if not, please enter the size)
-These are examples:
+All four products are 3D scans of real items, and each one keeps its real size (if not, please enter the size) these are examples:
 
 | Product | Real size (width × height × depth) | Price shown |
 |---|---|---|
