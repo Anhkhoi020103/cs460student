@@ -123,9 +123,6 @@ On a phone, place the product in your real room at its real size, with the color
 - <b>Open file:</b> choose a .glb, .gltf, .obj or .zip file, or drag it onto the page. If the model lies on its side, click <b>Stand it up</b> in <b>Size</b>. If its size is wrong, type the real length in <b>Real size</b> and click <b>Apply</b>. Your own files have no price or <b>Buy now</b> button.
 - <b>Find 3D models:</b> search free models on Sketchfab inside the app. Downloading needs a free Sketchfab API token (on sketchfab.com: Settings, then Password & API). The product card shows the author and license of each model.
 
-## Teaser mode
-
-Add `?teaser=1` to the end of the link to get a clean, auto-playing view with no buttons. It is used to record the short project video.
 
 # Keyboard shortcuts
 
