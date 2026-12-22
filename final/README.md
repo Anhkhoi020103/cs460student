@@ -232,4 +232,4 @@ Thanks also to the people who made the free models and tools this project uses:
 - The HDR images venice_sunset, royal_esplanade and quarry_01 come from [Poly Haven](https://polyhaven.com/) (CC0), through the three.js examples.
 - [three.js](https://threejs.org/) r170 (MIT), [Google model-viewer](https://modelviewer.dev/) 4.0 for AR (Apache-2.0), [fflate](https://github.com/101arrowz/fflate) 0.8 for .zip files (MIT), the Google Draco decoder 1.5.7 (Apache-2.0), and the [Sketchfab Data API](https://sketchfab.com/developers/data-api/v3). Models from Sketchfab belong to their authors, and the app shows the author and license of each one.
 
-The professor allowed AI tools for this project. Parts of the code and this README were written with help from Claude (Anthropic), and I checked and tested everything.
+
