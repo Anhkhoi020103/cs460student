@@ -10,7 +10,7 @@
 |---|---|
 | Course | CS460 Computer Graphics, University of Massachusetts Boston, Fall 2026 |
 | Instructor | Professor Daniel Haehn |
-| Submitted by | Hoang Anh Khoi |
+| Submitted by | Khoi Le |
 | Code | [github.com/Anhkhoi020103/cs460student/tree/main/final](https://github.com/Anhkhoi020103/cs460student/tree/main/final) |
 
 ## Contents
@@ -31,7 +31,8 @@ When you shop online, you usually see only a few flat photos. It is hard to know
 
 Showroom3D fixes this. You can turn the product around, change its color and material, check its real size, change the lighting, and even place it in your own room with your phone. Nothing to install: it runs in Chrome, Edge, Firefox and Safari, on a computer or a phone, in English or Vietnamese.
 
-All four products are 3D scans of real items, and each one keeps its real size:
+All four products are 3D scans of real items, and each one keeps its real size (if not, please enter the size)
+These are examples:
 
 | Product | Real size (width × height × depth) | Price shown |
 |---|---|---|
